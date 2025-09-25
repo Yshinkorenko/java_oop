@@ -1,0 +1,27 @@
+allprojects {
+    group = 'messengermin'
+    version = '1.0.0'
+}
+subprojects {
+    apply plugin: 'java'
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+    repositories { mavenCentral() }
+    tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+    tasks.matching { it.name == 'processResources' }.configureEach {
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
+}
+project(':shared') { apply plugin: 'java-library' }
+project(':server') {
+    apply plugin: 'application'
+    dependencies { implementation project(':shared') }
+    application { mainClass = 'chatserver.ServerMain' }
+    jar { manifest { attributes 'Main-Class': 'chatserver.ServerMain' } }
+}
+project(':client') {
+    apply plugin: 'application'
+    dependencies { implementation project(':shared') }
+    application { mainClass = 'chatclient.ClientMain' }
+    jar { manifest { attributes 'Main-Class': 'chatclient.ClientMain' } }
+}
