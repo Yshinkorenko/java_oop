@@ -1,0 +1,2 @@
+rootProject.name = 'MessengerMin'
+include 'shared', 'server', 'client'
